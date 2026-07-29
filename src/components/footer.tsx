@@ -19,10 +19,10 @@ export function Footer() {
           <Image
             src="/images/logos/remax-hallmark-first-dark-wide.svg"
             alt="REMAX Hallmark First Group Realty"
-            width={220}
-            height={52}
+            width={260}
+            height={62}
             unoptimized
-            className="mt-5 h-10 w-auto"
+            className="mt-5 h-12 w-auto"
           />
           <p className="mt-6 max-w-sm text-sm font-light leading-7 text-ivory/60">{realtor.bio}</p>
         </div>

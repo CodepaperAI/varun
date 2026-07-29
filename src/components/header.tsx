@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { navItems, realtor } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
@@ -11,23 +11,24 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const whatsappHref = `https://wa.me/${realtor.directPhone.replace(/\D/g, "")}`;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ivory/10 bg-ink-1/85 backdrop-blur-xl">
       <div className="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex items-center gap-4"
           aria-label={`${realtor.name} — home`}
           onClick={() => setOpen(false)}
         >
-          <span className="relative h-11 w-11 overflow-hidden rounded-full border border-brass/60 bg-ink-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+          <span className="relative h-[3.25rem] w-[3.25rem] overflow-hidden rounded-full border border-brass/60 bg-ink-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] sm:h-14 sm:w-14">
             <Image
               src={realtor.headshot}
               alt=""
               fill
               priority
-              sizes="44px"
+              sizes="56px"
               className="object-cover object-top"
             />
           </span>
@@ -42,7 +43,7 @@ export function Header() {
               height={33}
               unoptimized
               priority
-              className="mt-1 hidden h-5 w-auto md:block"
+              className="mt-1.5 block h-5 w-auto sm:h-6 lg:h-7"
             />
           </span>
         </Link>
@@ -69,10 +70,21 @@ export function Header() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${realtor.directPhone}`}
-            className="inline-flex h-11 items-center gap-2 rounded-sm border border-ivory/15 px-4 text-sm font-light text-ivory transition hover:border-brass/60 hover:text-brass"
+            className="inline-flex h-11 items-center gap-2 rounded-sm border border-ivory/15 px-3.5 text-sm font-light text-ivory transition hover:border-brass/60 hover:text-brass"
+            aria-label={`Call ${realtor.name} at ${realtor.directPhoneDisplay}`}
           >
             <Phone className="h-4 w-4 text-brass" aria-hidden="true" />
-            {realtor.directPhoneDisplay}
+            Call
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex h-11 items-center gap-2 rounded-sm border border-brass/35 bg-[var(--brass-soft)] px-3.5 text-sm font-light text-ivory transition hover:border-brass/70 hover:bg-brass hover:text-ink-1"
+            aria-label={`Message ${realtor.name} on WhatsApp`}
+          >
+            <MessageCircle className="h-4 w-4 text-brass transition group-hover:text-ink-1" aria-hidden="true" />
+            WhatsApp
           </a>
           <Link
             href="/home-evaluation"
@@ -113,6 +125,15 @@ export function Header() {
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call {realtor.directPhoneDisplay}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-brass/45 px-4 text-sm font-medium text-ivory hover:bg-brass hover:text-ink-1"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp
             </a>
           </nav>
         </div>

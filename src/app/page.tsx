@@ -27,6 +27,7 @@ export const metadata = buildMetadata(homePageSeo);
 
 export default function HomePage() {
   const about = contentPages.find((page) => page.slug === "about");
+  const serviceAreaNames = cities.map((city) => city.name).join(", ");
 
   return (
     <>
@@ -163,9 +164,9 @@ export default function HomePage() {
       <section className="border-y border-ivory/10 bg-ink-2">
         <div className="mx-auto grid max-w-7xl gap-0 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
           {[
-            { label: "Years of Durham practice", value: `${realtor.yearsActive}+`, icon: Award },
-            { label: "Cities served", value: `${cities.length}`, icon: MapPin },
-            { label: "Direct line", value: realtor.directPhoneDisplay, icon: Phone },
+            { label: "Years serving Durham & GTA", value: `${realtor.yearsActive}+`, icon: Award },
+            { label: serviceAreaNames, value: `${cities.length}`, icon: MapPin },
+            { label: "Direct call & WhatsApp", value: realtor.directPhoneDisplay, icon: Phone },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -175,7 +176,7 @@ export default function HomePage() {
               <p className="mt-6 font-display text-4xl font-normal text-ivory sm:text-5xl">
                 {stat.value}
               </p>
-              <p className="mt-3 text-sm font-light text-ivory/55">{stat.label}</p>
+              <p className="mt-3 max-w-xs text-sm font-light leading-6 text-ivory/55">{stat.label}</p>
             </div>
           ))}
         </div>
