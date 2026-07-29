@@ -50,6 +50,8 @@ export const navItems = [
   { label: "Contact", href: "/contact" },
 ];
 
+export const regionalServiceAreas = ["Durham Region", "Greater Toronto Area", "GTA East"] as const;
+
 export const cities: City[] = [
   {
     name: "Pickering",
@@ -202,7 +204,7 @@ const PROOF_PRE_CON = [
 
 const PROOF_BRANDED = [
   "Local realtor with REMAX Hallmark's national resource base behind every deal",
-  "Five years of Durham-only practice — Whitby, Oshawa, Ajax, Pickering, Clarington",
+  "Five years of Durham-first practice — Whitby, Oshawa, Ajax, Pickering, Clarington, and GTA clients",
   "Same realtor on every call, viewing, and showing — not handed to a junior",
   "A process designed around your timeline, not your realtor's quarter",
 ];
@@ -215,9 +217,9 @@ export const services: RealEstateService[] = [
     shortLabel: "Buy",
     keyword: "homes for sale",
     intent: "buyer",
-    headline: "Buy a Durham home with a realtor who lives the market.",
+    headline: "Buy a Durham or GTA home with a realtor who lives the market.",
     summary:
-      "Patient, residents-first buyer representation across Durham — from first showings to closing day. No pressure, no shortcuts.",
+      "Patient, residents-first buyer representation across Durham and the GTA — from first showings to closing day. No pressure, no shortcuts.",
     conversionAngle:
       "Start your search with a realtor who already knows the streets you'll be touring. Tell me what you're looking for and I'll send a curated shortlist within 24 hours.",
     proofPoints: PROOF_BUYER,
@@ -249,9 +251,9 @@ export const services: RealEstateService[] = [
     shortLabel: "Pre-Con",
     keyword: "pre-construction projects",
     intent: "investor",
-    headline: "Pre-construction in Durham, evaluated like an investment.",
+    headline: "Pre-construction in Durham and the GTA, evaluated like an investment.",
     summary:
-      "Access to platinum allocations across Durham launches, with an honest read on assignment risk, deposit structure, and rental viability.",
+      "Access to platinum allocations across Durham and GTA launches, with an honest read on assignment risk, deposit structure, and rental viability.",
     conversionAngle:
       "I'll send you the current platinum-tier launches in your target city and a one-page cash-flow read on the ones worth your deposit.",
     proofPoints: PROOF_PRE_CON,
@@ -262,11 +264,11 @@ export const services: RealEstateService[] = [
   {
     id: "realtor",
     slugPrefix: "realtor",
-    label: "Durham realtor",
+    label: "Durham & GTA Realtor",
     shortLabel: "Realtor",
     keyword: "realtor",
     intent: "branded",
-    headline: "Durham realtor focused on long relationship.",
+    headline: "Durham and GTA Realtor focused on long-term relationships.",
     summary:
       "Five years of Durham practice, REMAX Hallmark's resources, and a process built around your timeline — not the next quarter's targets.",
     conversionAngle:
@@ -358,34 +360,83 @@ function buildFaqs(service: RealEstateService, city: City): FaqItem[] {
   }
 }
 
+function buildProgrammaticKeywords(service: RealEstateService, city: City): string[] {
+  const cityName = city.name.toLowerCase();
+  const neighbourhoodKeywords = city.neighbourhoods.slice(0, 3).flatMap((neighbourhood) => {
+    const area = neighbourhood.toLowerCase();
+    return [`${area} homes for sale`, `${area} real estate`, `${area} realtor`];
+  });
+
+  const commonKeywords = [
+    `${service.keyword} ${cityName}`,
+    `${service.keyword} ${cityName} ontario`,
+    `${cityName} realtor`,
+    `${cityName} real estate agent`,
+    `${cityName} real estate`,
+    `${cityName} homes`,
+    `${cityName} homes for sale`,
+    `${realtor.name.toLowerCase()} ${cityName}`,
+    "durham region realtor",
+    "durham and gta realtor",
+    "gta realtor",
+    "remax hallmark realtor",
+  ];
+
+  const serviceKeywords =
+    service.id === "resale-buy"
+      ? [
+          `buy home ${cityName}`,
+          `${cityName} houses for sale`,
+          `${cityName} townhomes for sale`,
+          `${cityName} first time buyer realtor`,
+        ]
+      : service.id === "resale-sell"
+        ? [
+            `sell home ${cityName}`,
+            `home valuation ${cityName}`,
+            `what is my ${cityName} home worth`,
+            `${cityName} listing agent`,
+            `list house ${cityName}`,
+          ]
+        : service.id === "pre-construction"
+          ? [
+              `pre construction ${cityName}`,
+              `${cityName} pre construction condos`,
+              `${cityName} new condos`,
+              `${cityName} new homes`,
+              `platinum access ${cityName}`,
+            ]
+          : [
+              `${cityName} remax realtor`,
+              `${cityName} real estate services`,
+              `${cityName} buyer agent`,
+              `${cityName} seller agent`,
+              `${cityName} pre construction realtor`,
+            ];
+
+  return Array.from(new Set([...serviceKeywords, ...commonKeywords, ...neighbourhoodKeywords]));
+}
+
 function buildProgrammaticPage(service: RealEstateService, city: City): ProgrammaticPage {
   const slug = `${service.slugPrefix}-${city.slug}`;
   const path = `/${slug}`;
   const title =
     service.id === "resale-sell"
-      ? `Sell Your Home in ${city.name} | ${realtor.name}`
+      ? `Sell Your Home in ${city.name}, ON | ${realtor.name}`
       : service.id === "pre-construction"
-        ? `Pre-Construction Condos in ${city.name} | ${realtor.name}`
+        ? `Pre-Construction Projects in ${city.name}, ON | ${realtor.name}`
         : service.id === "realtor"
-          ? `Realtor in ${city.name} | ${realtor.name}, REMAX Hallmark`
-          : `Homes for Sale in ${city.name} | ${realtor.name}`;
+          ? `${city.name} Realtor | Durham & GTA | ${realtor.name}`
+          : `Homes for Sale in ${city.name}, ON | ${realtor.name}`;
 
   const description =
     service.id === "resale-sell"
-      ? `Selling in ${city.name}? Request a private home valuation from ${realtor.name}, REMAX Hallmark realtor serving ${city.name} and Durham Region.`
+      ? `Selling in ${city.name}? Get a private home valuation and listing strategy from ${realtor.name}, serving ${city.name}, Durham Region and the GTA.`
       : service.id === "pre-construction"
-        ? `Pre-construction projects and platinum launches in ${city.name}. Honest investor reads from ${realtor.name}, REMAX Hallmark Durham realtor.`
+        ? `Pre-construction projects in ${city.name}: platinum access, deposit review, and investor reads from ${realtor.name}, Durham and GTA Realtor.`
         : service.id === "realtor"
-          ? `${realtor.name} — REMAX Hallmark realtor based in Durham Region. Buying, selling, and pre-construction in ${city.name} and across Durham.`
-          : `Browse ${city.name} homes for sale with ${realtor.name}, a Durham-focused REMAX Hallmark realtor. Neighbourhood-first searches across ${city.name}.`;
-
-  const keywords = [
-    `${service.keyword} ${city.name.toLowerCase()}`,
-    `${service.keyword} ${city.name.toLowerCase()} ontario`,
-    `${city.name.toLowerCase()} realtor`,
-    `${city.name.toLowerCase()} real estate`,
-    `${realtor.name.toLowerCase()} ${city.name.toLowerCase()}`,
-  ];
+          ? `${realtor.name} is a Durham and GTA Realtor helping buyers, sellers, and investors in ${city.name} with resale and pre-construction.`
+          : `Browse ${city.name} homes for sale with ${realtor.name}, REMAX Hallmark Realtor serving ${city.name}, Durham Region and the GTA.`;
 
   return {
     slug,
@@ -397,7 +448,7 @@ function buildProgrammaticPage(service: RealEstateService, city: City): Programm
       path,
       title,
       description,
-      keywords,
+      keywords: buildProgrammaticKeywords(service, city),
       image: service.image,
       priority: 0.8,
     }),
@@ -657,7 +708,7 @@ export const contentPages: ContentPage[] = [
     eyebrow: "About",
     title: "Five years in Durham. Hundreds of conversations. One quiet practice.",
     summary:
-      "Varun Kalia is a REMAX Hallmark realtor who works only in Durham Region — Whitby, Oshawa, Ajax, Pickering, and Clarington — with a residents-first approach to every transaction.",
+      "Varun Kalia is a REMAX Hallmark Realtor serving Durham Region and the GTA — Whitby, Oshawa, Ajax, Pickering, Clarington, and Toronto — with a residents-first approach to every transaction.",
     heroImage:
       "/images/varun-kalia.jpg",
     body: [
@@ -677,16 +728,23 @@ export const contentPages: ContentPage[] = [
       },
       {
         title: "Where I work",
-        body: "Durham Region only — Whitby, Oshawa, Ajax, Pickering, and Clarington. Pre-construction launches across the GTA East corridor. Listings primarily resale, with selective pre-construction allocations for investors.",
+        body: "Durham Region and the GTA — Whitby, Oshawa, Ajax, Pickering, Clarington, and Toronto. Pre-construction launches across the GTA East corridor. Listings primarily resale, with selective pre-construction allocations for investors.",
       },
     ],
     seo: buildSeo({
       slug: "about",
       path: "/about",
-      title: "About Varun Kalia | REMAX Hallmark Durham Realtor",
+      title: "About Varun Kalia | Durham & GTA Realtor",
       description:
-        "Varun Kalia is a Durham Region REMAX Hallmark realtor with five years of practice across Whitby, Oshawa, Ajax, Pickering, and Clarington.",
-      keywords: ["varun kalia", "durham realtor", "remax hallmark", "whitby realtor", "about varun"],
+        "Varun Kalia is a REMAX Hallmark Realtor serving Durham Region and the GTA, including Whitby, Oshawa, Ajax, Pickering, Clarington, and Toronto.",
+      keywords: [
+        "varun kalia",
+        "durham realtor",
+        "gta realtor",
+        "remax hallmark",
+        "whitby realtor",
+        "about varun",
+      ],
       image:
         "/images/varun-kalia.jpg",
       priority: 0.9,
@@ -695,9 +753,9 @@ export const contentPages: ContentPage[] = [
   {
     slug: "buyers",
     eyebrow: "For buyers",
-    title: "Buying in Durham, without the pressure.",
+    title: "Buying in Durham and the GTA, without the pressure.",
     summary:
-      "A buyer-focused process built around neighbourhoods, fit, and clear-eyed math — not deadlines invented by the realtor.",
+      "A buyer-focused process built around neighbourhoods, fit, and clear-eyed math across Durham and the GTA — not deadlines invented by the realtor.",
     heroImage:
       "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=2000&auto=format&fit=crop",
     body: [
@@ -724,10 +782,16 @@ export const contentPages: ContentPage[] = [
     seo: buildSeo({
       slug: "buyers",
       path: "/buyers",
-      title: "Buying a Home in Durham | Varun Kalia, REMAX Hallmark",
+      title: "Buying a Home in Durham & GTA | Varun Kalia",
       description:
-        "Durham Region buyer representation by Varun Kalia, REMAX Hallmark realtor — patient, neighbourhood-first, with a clear process from first call to closing.",
-      keywords: ["durham region buyer", "buy home durham", "first time buyer ontario", "varun kalia buyer"],
+        "Buyer representation across Durham Region and the GTA by Varun Kalia, REMAX Hallmark Realtor. Neighbourhood-first search strategy from first call to closing.",
+      keywords: [
+        "durham region buyer",
+        "buy home durham",
+        "gta buyer agent",
+        "first time buyer ontario",
+        "varun kalia buyer",
+      ],
       image:
         "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=2000&auto=format&fit=crop",
       priority: 0.85,
@@ -766,8 +830,14 @@ export const contentPages: ContentPage[] = [
       path: "/sellers",
       title: "Selling Your Home in Durham | Varun Kalia, REMAX Hallmark",
       description:
-        "Honest valuations and clean listing strategy across Durham Region. From Varun Kalia, REMAX Hallmark realtor serving Whitby, Oshawa, Ajax, Pickering, and Clarington.",
-      keywords: ["sell home durham", "home valuation durham", "list home whitby", "sell oshawa home"],
+        "Honest home valuations and clean listing strategy across Durham Region and the GTA. Varun Kalia serves Whitby, Oshawa, Ajax, Pickering, Clarington, and Toronto.",
+      keywords: [
+        "sell home durham",
+        "home valuation durham",
+        "gta listing agent",
+        "list home whitby",
+        "sell oshawa home",
+      ],
       image:
         "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=2000&auto=format&fit=crop",
       priority: 0.85,
@@ -776,7 +846,7 @@ export const contentPages: ContentPage[] = [
   {
     slug: "pre-construction",
     eyebrow: "Pre-construction",
-    title: "Pre-construction in Durham, evaluated like an investment.",
+    title: "Pre-construction in Durham and the GTA, evaluated like an investment.",
     summary:
       "Platinum allocations, deposit-structure analysis, and an honest read on which launches are actually worth your deposit.",
     heroImage:
@@ -804,10 +874,16 @@ export const contentPages: ContentPage[] = [
     seo: buildSeo({
       slug: "pre-construction",
       path: "/pre-construction",
-      title: "Pre-Construction Condos in Durham | Varun Kalia, REMAX Hallmark",
+      title: "Pre-Construction Projects in Durham & GTA | Varun Kalia",
       description:
-        "Pre-construction launches across Durham Region — Whitby, Oshawa, Ajax, Pickering, Clarington. Platinum access and honest investor reads.",
-      keywords: ["pre-construction durham", "platinum access durham", "pre construction whitby", "pre construction oshawa"],
+        "Pre-construction launches across Durham Region and the GTA. Platinum access, deposit structure review, and honest investor reads from Varun Kalia.",
+      keywords: [
+        "pre-construction durham",
+        "pre construction gta",
+        "platinum access durham",
+        "pre construction whitby",
+        "pre construction oshawa",
+      ],
       image:
         "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2000&auto=format&fit=crop",
       priority: 0.85,
@@ -854,8 +930,8 @@ export const contentPages: ContentPage[] = [
       path: "/contact",
       title: "Contact Varun Kalia | REMAX Hallmark Durham Realtor",
       description:
-        "Call, email, or message Varun Kalia, REMAX Hallmark Durham realtor serving Whitby, Oshawa, Ajax, Pickering, and Clarington.",
-      keywords: ["contact varun kalia", "durham realtor contact", "remax hallmark contact"],
+        "Call, email, or message Varun Kalia, REMAX Hallmark Realtor serving Durham Region and the GTA.",
+      keywords: ["contact varun kalia", "durham realtor contact", "gta realtor contact", "remax hallmark contact"],
       image:
         "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2000&auto=format&fit=crop",
       priority: 0.7,
@@ -877,10 +953,17 @@ export const contentPages: ContentPage[] = [
     seo: buildSeo({
       slug: "home-evaluation",
       path: "/home-evaluation",
-      title: "Home Valuation in Durham | Varun Kalia, REMAX Hallmark",
+      title: "Home Valuation in Durham & GTA | Varun Kalia",
       description:
-        "Free private home valuation across Durham Region — based on six-month comparables in your immediate pocket. From Varun Kalia, REMAX Hallmark realtor.",
-      keywords: ["home valuation durham", "what is my home worth", "home value whitby", "home value oshawa", "home value ajax"],
+        "Free private home valuation across Durham Region and the GTA, based on six-month comparables in your immediate pocket.",
+      keywords: [
+        "home valuation durham",
+        "home valuation gta",
+        "what is my home worth",
+        "home value whitby",
+        "home value oshawa",
+        "home value ajax",
+      ],
       image:
         "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=2000&auto=format&fit=crop",
       priority: 0.9,
@@ -891,18 +974,23 @@ export const contentPages: ContentPage[] = [
 export const homePageSeo: SeoPage = buildSeo({
   slug: "home",
   path: "/",
-  title: "Varun Kalia | REMAX Hallmark Durham Region Realtor",
+  title: "Varun Kalia | Durham & GTA Realtor | REMAX Hallmark",
   description:
-    "Durham Region realtor with REMAX Hallmark First Group Realty — Whitby, Oshawa, Ajax, Pickering, and Clarington. Residential resale and pre-construction.",
+    "Durham and GTA Realtor with REMAX Hallmark First Group Realty. Buying, selling, home valuation, and pre-construction across Pickering, Ajax, Whitby, Oshawa, Clarington, and Toronto.",
   keywords: [
     "varun kalia",
+    "durham and gta realtor",
     "durham region realtor",
+    "gta realtor",
     "remax hallmark",
     "whitby realtor",
     "oshawa realtor",
     "ajax realtor",
     "pickering realtor",
     "clarington realtor",
+    "toronto realtor",
+    "home valuation durham",
+    "pre construction durham",
   ],
   image:
     "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop",

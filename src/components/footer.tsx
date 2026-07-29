@@ -4,6 +4,8 @@ import { Camera, Mail, MapPin, Phone } from "lucide-react";
 import { cities, navItems, realtor } from "@/lib/site-data";
 
 export function Footer() {
+  const recoLicense = realtor.recoLicense.startsWith("[") ? null : realtor.recoLicense;
+
   return (
     <footer className="border-t border-ivory/10 bg-ink-1">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr] lg:px-8">
@@ -104,7 +106,7 @@ export function Footer() {
             contract with another brokerage.
           </p>
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <span>RECO License: {realtor.recoLicense}</span>
+            {recoLicense ? <span>RECO License: {recoLicense}</span> : null}
             <span>© {new Date().getFullYear()} {realtor.name}. All rights reserved.</span>
           </p>
         </div>

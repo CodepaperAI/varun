@@ -8,7 +8,7 @@ import { ContactPanel } from "@/components/contact-panel";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { cities, getCity, getNeighbourhood, neighbourhoods } from "@/lib/site-data";
-import { breadcrumbSchema, realEstateAgentSchema } from "@/lib/schema";
+import { breadcrumbSchema, neighbourhoodPlaceSchema, realEstateAgentSchema, webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
@@ -46,6 +46,8 @@ export default async function NeighbourhoodPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             realEstateAgentSchema(),
+            webPageSchema(neighbourhood.seo),
+            neighbourhoodPlaceSchema(neighbourhood, parentCity),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: parentCity?.name ?? "Durham", path: `/homes-for-sale-${neighbourhood.citySlug}` },
@@ -154,8 +156,8 @@ export default async function NeighbourhoodPage({ params }: PageProps) {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Durham service area"
-          title="Looking in another Durham city?"
+          eyebrow="Durham and GTA service area"
+          title="Looking in another city?"
         />
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {cities.map((c) => (

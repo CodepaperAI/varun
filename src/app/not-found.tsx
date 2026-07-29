@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="eyebrow">404</p>
       <h1 className="mt-6 font-display text-5xl font-normal text-ivory">This page is off the map.</h1>
       <p className="mt-5 text-base font-light text-ivory/65">
-        Let's get you back to something useful.
+        Let&apos;s get you back to something useful.
       </p>
       <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <Link

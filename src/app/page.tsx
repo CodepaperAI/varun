@@ -13,7 +13,13 @@ import {
   services,
   testimonials,
 } from "@/lib/site-data";
-import { breadcrumbSchema, localBusinessSchema, realEstateAgentSchema } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  localBusinessSchema,
+  realEstateAgentSchema,
+  webPageSchema,
+  webSiteSchema,
+} from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
@@ -30,6 +36,8 @@ export default function HomePage() {
           __html: jsonLd([
             realEstateAgentSchema(),
             localBusinessSchema(),
+            webSiteSchema(),
+            webPageSchema(homePageSeo),
             breadcrumbSchema([{ name: "Home", path: "/" }]),
           ]),
         }}
@@ -41,9 +49,9 @@ export default function HomePage() {
             <Reveal className="w-full max-w-2xl">
               <p className="eyebrow">REMAX Hallmark · Durham Region</p>
               <h1 className="mt-7 font-display fluid-hero font-normal text-ivory">
-                Durham realtor for
+                Durham and GTA Realtor for
                 <br />
-                <em className="italic">long relationship.</em>
+                <em className="italic">long-term relationships.</em>
               </h1>
               <p className="mt-8 max-w-xl text-base font-light leading-8 text-ivory/75 sm:text-lg">
                 Patient, residents-first practice across Pickering, Ajax, Whitby, Oshawa, Clarington, and Toronto —
@@ -81,7 +89,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Durham Region & Toronto"
+            eyebrow="Durham & GTA"
             title={`${cities.length} cities, one quiet practice.`}
             summary="Each city has its own market, its own streets, and its own buyer pool. Below, the cities I work in and the way I approach each."
           />

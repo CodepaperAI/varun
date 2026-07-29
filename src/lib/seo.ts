@@ -28,7 +28,7 @@ export function buildMetadata(page: SeoPage): Metadata {
           url: image,
           width: 1200,
           height: 630,
-          alt: `${realtor.name} — REMAX Hallmark Durham Region realtor`,
+          alt: `${realtor.name} — REMAX Hallmark Durham and GTA Realtor`,
         },
       ],
     },
@@ -37,6 +37,14 @@ export function buildMetadata(page: SeoPage): Metadata {
       title,
       description,
       images: [image],
+    },
+    other: {
+      "geo.region": "CA-ON",
+      "geo.placename": "Durham Region, Greater Toronto Area",
+      "business:contact_data:locality": realtor.office.city,
+      "business:contact_data:region": realtor.office.region,
+      "business:contact_data:country_name": "Canada",
+      "real-estate-service-area": "Pickering, Ajax, Whitby, Oshawa, Clarington, Toronto, Durham Region, GTA",
     },
   };
 }

@@ -25,6 +25,7 @@ import {
   faqSchema,
   localRealEstateServiceSchema,
   realEstateAgentSchema,
+  webPageSchema,
 } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
@@ -140,6 +141,7 @@ function ProgrammaticTemplate({ page }: { page: ProgrammaticPage }) {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             realEstateAgentSchema(),
+            webPageSchema(page.seo),
             localRealEstateServiceSchema(page),
             breadcrumbSchema([
               { name: "Home", path: "/" },
@@ -203,8 +205,8 @@ function ProgrammaticTemplate({ page }: { page: ProgrammaticPage }) {
             ) : service.id === "pre-construction" ? (
               <>
                 Active {city.name} launches change month to month. I keep a current list with deposit structure,
-                assignment terms, and rental viability for each, so the recommendation isn't just "this is new" —
-                it's "here's why this one is worth your deposit and these aren't."
+                assignment terms, and rental viability for each, so the recommendation isn&apos;t just &quot;this is new&quot; —
+                it&apos;s &quot;here&apos;s why this one is worth your deposit and these aren&apos;t.&quot;
               </>
             ) : (
               <>
@@ -317,9 +319,9 @@ function ProgrammaticTemplate({ page }: { page: ProgrammaticPage }) {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Other Durham cities"
-          title="Compare across Durham Region."
-          summary="Same practice, applied across all five cities."
+          eyebrow="Other service areas"
+          title="Compare across Durham and the GTA."
+          summary="Same practice, applied across each city and service area."
         />
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {siblingCities.map((c) => (
@@ -371,6 +373,7 @@ function ContentTemplate({ page }: { page: ContentPage }) {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             realEstateAgentSchema(),
+            webPageSchema(page.seo),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: page.eyebrow, path: page.seo.path },
@@ -386,8 +389,8 @@ function ContentTemplate({ page }: { page: ContentPage }) {
           <div className="sticky top-32">
             <p className="eyebrow">{page.eyebrow}</p>
             <p className="mt-5 text-sm font-light leading-7 text-ivory/55">
-              {realtor.name}, REMAX Hallmark First Group Realty — serving Whitby, Oshawa, Ajax, Pickering, and
-              Clarington.
+              {realtor.name}, REMAX Hallmark First Group Realty — serving Whitby, Oshawa, Ajax, Pickering,
+              Clarington, Toronto, and the GTA.
             </p>
             <div className="mt-8 flex flex-col gap-3">
               <ButtonLink href="/home-evaluation">Home valuation</ButtonLink>
@@ -456,8 +459,8 @@ function CrossLinkBlock({ kind }: { kind: "buyers" | "sellers" | "pre-constructi
     <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="By city"
-        title={`${service.label} across Durham`}
-        summary="One practice, five cities."
+        title={`${service.label} across Durham and the GTA`}
+        summary="One practice, applied across each city and service area."
       />
       <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {cities.map((city) => (
@@ -483,6 +486,7 @@ function HomeEvaluationTemplate({ page }: { page: ContentPage }) {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             realEstateAgentSchema(),
+            webPageSchema(page.seo),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: "Home valuation", path: "/home-evaluation" },
@@ -517,6 +521,7 @@ function TestimonialsTemplate({ page }: { page: ContentPage }) {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             realEstateAgentSchema(),
+            webPageSchema(page.seo),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: "Testimonials", path: "/testimonials" },
@@ -557,6 +562,7 @@ function ContactTemplate({ page }: { page: ContentPage }) {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             realEstateAgentSchema(),
+            webPageSchema(page.seo),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: "Contact", path: "/contact" },

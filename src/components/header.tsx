@@ -21,11 +21,15 @@ export function Header() {
           aria-label={`${realtor.name} — home`}
           onClick={() => setOpen(false)}
         >
-          <span
-            aria-hidden="true"
-            className="grid h-11 w-11 place-items-center rounded-full border border-brass/60 bg-ink-2 font-display text-base text-brass shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
-          >
-            VK
+          <span className="relative h-11 w-11 overflow-hidden rounded-full border border-brass/60 bg-ink-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+            <Image
+              src={realtor.headshot}
+              alt=""
+              fill
+              priority
+              sizes="44px"
+              className="object-cover object-top"
+            />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-display text-xl font-normal tracking-tight text-ivory lg:text-2xl">
