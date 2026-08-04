@@ -101,7 +101,13 @@ export function realEstateAgentSchema() {
         },
       })),
     },
-    sameAs: [realtor.instagramUrl, realtor.facebookUrl, realtor.linkedinUrl].filter(Boolean),
+    sameAs: [
+      realtor.instagramUrl,
+      realtor.tiktokUrl,
+      realtor.youtubeUrl,
+      realtor.facebookUrl,
+      realtor.linkedinUrl,
+    ].filter(Boolean),
   };
 }
 

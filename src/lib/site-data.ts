@@ -14,9 +14,9 @@ export const realtor: Realtor = {
   name: "Varun Kalia",
   title: "REALTOR®",
   brokerage: "REMAX Hallmark First Group Realty Ltd., Brokerage",
-  brokeragePhone: "(905) 831-3300",
-  directPhone: "+19058313300",
-  directPhoneDisplay: "(905) 831-3300",
+  brokeragePhone: "(647) 354-8090",
+  directPhone: "+16473548090",
+  directPhoneDisplay: "(647) 354-8090",
   email: "Realtorvarunkalia@gmail.com",
   office: {
     address: "1154 Kingston Rd",
@@ -34,10 +34,12 @@ export const realtor: Realtor = {
   headshot: "/images/varun-kalia.jpg",
   baseUrl: "https://varunkalia.ca",
   bio: "Varun Kalia is a Durham Region REALTOR® with REMAX Hallmark First Group Realty, helping buyers, sellers, and pre-construction investors across Whitby, Oshawa, Ajax, Pickering, and Clarington. He brings a residents-first lens to every transaction: neighbourhood knowledge, calm negotiation, and a process that protects your timeline.",
-  instagram: "varunkalia.realtor",
-  instagramUrl: "https://www.instagram.com/",
-  facebookUrl: "https://www.facebook.com/",
-  linkedinUrl: "https://www.linkedin.com/",
+  instagram: "varunkaliarealtor",
+  instagramUrl: "https://www.instagram.com/varunkaliarealtor/reels/",
+  tiktok: "realtorvarunkalia",
+  tiktokUrl: "https://www.tiktok.com/@realtorvarunkalia",
+  youtube: "Realtor.varunkalia",
+  youtubeUrl: "https://www.youtube.com/@Realtor.varunkalia",
 };
 
 export const navItems = [

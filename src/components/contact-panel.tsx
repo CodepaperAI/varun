@@ -1,8 +1,14 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Camera, Mail, MapPin, Music2, Phone, Video, type LucideIcon } from "lucide-react";
 import { HomeValueForm } from "@/components/home-value-form";
 import { realtor } from "@/lib/site-data";
 
 export function ContactPanel() {
+  const socialLinks: Array<{ label: string; handle?: string; href?: string; icon: LucideIcon }> = [
+    { label: "Instagram", handle: realtor.instagram, href: realtor.instagramUrl, icon: Camera },
+    { label: "TikTok", handle: realtor.tiktok, href: realtor.tiktokUrl, icon: Music2 },
+    { label: "YouTube", handle: realtor.youtube, href: realtor.youtubeUrl, icon: Video },
+  ];
+
   return (
     <section
       id="home-evaluation-form"
@@ -40,6 +46,23 @@ export function ContactPanel() {
               <MapPin className="h-5 w-5 text-brass" aria-hidden="true" />
               {realtor.office.address}, {realtor.office.city}, {realtor.office.region}
             </a>
+            <div className="flex flex-wrap gap-x-5 gap-y-3 pt-2">
+              {socialLinks.map((social) =>
+                social.href && social.handle ? (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 transition hover:text-brass"
+                    aria-label={`${social.label}: @${social.handle}`}
+                  >
+                    <social.icon className="h-4 w-4 text-brass" aria-hidden="true" />
+                    @{social.handle}
+                  </a>
+                ) : null,
+              )}
+            </div>
           </div>
         </div>
         <div className="rounded-sm border border-ivory/10 bg-ink-3 p-6 shadow-2xl shadow-black/30 sm:p-8">

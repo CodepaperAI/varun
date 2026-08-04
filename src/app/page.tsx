@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, MapPin, Phone, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
 import { ContactPanel } from "@/components/contact-panel";
 import { Reveal } from "@/components/reveal";
@@ -27,7 +27,6 @@ export const metadata = buildMetadata(homePageSeo);
 
 export default function HomePage() {
   const about = contentPages.find((page) => page.slug === "about");
-  const serviceAreaNames = cities.map((city) => city.name).join(", ");
 
   return (
     <>
@@ -158,27 +157,6 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="border-y border-ivory/10 bg-ink-2">
-        <div className="mx-auto grid max-w-7xl gap-0 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-          {[
-            { label: "Years serving Durham & GTA", value: `${realtor.yearsActive}+`, icon: Award },
-            { label: serviceAreaNames, value: `${cities.length}`, icon: MapPin },
-            { label: "Direct call & WhatsApp", value: realtor.directPhoneDisplay, icon: Phone },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="border-ivory/10 py-10 lg:border-r lg:px-8 lg:last:border-r-0"
-            >
-              <stat.icon className="h-5 w-5 text-brass" aria-hidden="true" />
-              <p className="mt-6 font-display text-4xl font-normal text-ivory sm:text-5xl">
-                {stat.value}
-              </p>
-              <p className="mt-3 max-w-xs text-sm font-light leading-6 text-ivory/55">{stat.label}</p>
-            </div>
-          ))}
         </div>
       </section>
 

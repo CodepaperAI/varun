@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Camera, Mail, MapPin, Phone } from "lucide-react";
+import { Camera, Mail, MapPin, Music2, Phone, Video, type LucideIcon } from "lucide-react";
 import { cities, navItems, realtor } from "@/lib/site-data";
 
 export function Footer() {
   const recoLicense = realtor.recoLicense.startsWith("[") ? null : realtor.recoLicense;
+  const socialLinks: Array<{ label: string; handle?: string; href?: string; icon: LucideIcon }> = [
+    { label: "Instagram", handle: realtor.instagram, href: realtor.instagramUrl, icon: Camera },
+    { label: "TikTok", handle: realtor.tiktok, href: realtor.tiktokUrl, icon: Music2 },
+    { label: "YouTube", handle: realtor.youtube, href: realtor.youtubeUrl, icon: Video },
+  ];
 
   return (
     <footer className="border-t border-ivory/10 bg-ink-1">
@@ -82,19 +87,22 @@ export function Footer() {
                 {realtor.office.address}, {realtor.office.city}, {realtor.office.region}
               </a>
             </li>
-            {realtor.instagramUrl ? (
-              <li className="flex gap-3">
-                <Camera className="mt-0.5 h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
-                <a
-                  href={realtor.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-brass"
-                >
-                  @{realtor.instagram}
-                </a>
-              </li>
-            ) : null}
+            {socialLinks.map((social) => (
+              social.href && social.handle ? (
+                <li key={social.label} className="flex gap-3">
+                  <social.icon className="mt-0.5 h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-brass"
+                    aria-label={`${social.label}: @${social.handle}`}
+                  >
+                    @{social.handle}
+                  </a>
+                </li>
+              ) : null
+            ))}
           </ul>
         </div>
       </div>

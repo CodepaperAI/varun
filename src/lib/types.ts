@@ -23,6 +23,10 @@ export type Realtor = {
   bio: string;
   instagram?: string;
   instagramUrl?: string;
+  tiktok?: string;
+  tiktokUrl?: string;
+  youtube?: string;
+  youtubeUrl?: string;
   facebookUrl?: string;
   linkedinUrl?: string;
 };
