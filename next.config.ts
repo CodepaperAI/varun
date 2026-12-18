@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
     root: appDir,
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      // Blog images. Keep in sync with UPLIFT_IMAGE_HOST in src/lib/uplift.ts.
+      { protocol: "https", hostname: "uplift-ai-images.b-cdn.net" },
+    ],
   },
 };
 
