@@ -48,9 +48,10 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
-            const active = item.href === "/" ? pathname === "/" : pathname === item.href;
+            const active =
+              pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`));
 
             return (
               <Link
@@ -67,7 +68,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <a
             href={`tel:${realtor.directPhone}`}
             className="inline-flex h-11 items-center gap-2 rounded-sm border border-ivory/15 px-3.5 text-sm font-light text-ivory transition hover:border-brass/60 hover:text-brass"
@@ -96,7 +97,7 @@ export function Header() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-sm border border-ivory/15 text-ivory lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-sm border border-ivory/15 text-ivory xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
@@ -107,7 +108,7 @@ export function Header() {
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="border-t border-ivory/10 bg-ink-2 px-4 pb-5 pt-2 lg:hidden">
+        <div id="mobile-menu" className="border-t border-ivory/10 bg-ink-2 px-4 pb-5 pt-2 xl:hidden">
           <nav className="mx-auto grid max-w-7xl gap-1" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link

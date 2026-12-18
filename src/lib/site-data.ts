@@ -49,6 +49,7 @@ export const navItems = [
   { label: "Sellers", href: "/sellers" },
   { label: "Pre-Construction", href: "/pre-construction" },
   { label: "Testimonials", href: "/testimonials" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -997,6 +998,23 @@ export const homePageSeo: SeoPage = buildSeo({
   image:
     "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop",
   priority: 1,
+});
+
+export const blogPageSeo: SeoPage = buildSeo({
+  slug: "blog",
+  path: "/blog",
+  title: "Durham & GTA Real Estate Blog | Varun Kalia",
+  description:
+    "Articles on buying, selling, home valuation, and pre-construction across Durham Region and the GTA from Varun Kalia, REMAX Hallmark Realtor.",
+  keywords: [
+    "durham real estate blog",
+    "gta real estate blog",
+    "durham region housing market",
+    "varun kalia blog",
+  ],
+  image:
+    "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop",
+  priority: 0.8,
 });
 
 export const pageSeo: SeoPage[] = [

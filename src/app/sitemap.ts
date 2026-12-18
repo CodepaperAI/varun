@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
-import { pageSeo, realtor } from "@/lib/site-data";
+import { blogPageSeo, pageSeo, realtor } from "@/lib/site-data";
+import { getAllPosts, modifiedIso, postPath } from "@/lib/uplift";
+
+// Keep in sync with UPLIFT_REVALIDATE_SECONDS; Next.js requires a literal here.
+export const revalidate = 300;
 
 const BUILD_DATE = new Date("2026-06-22");
 
@@ -21,11 +25,32 @@ function priorityFor(path: string, fallback: number): number {
   return fallback;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return pageSeo.map((page) => ({
+async function blogEntries(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts();
+  if (!posts.length) return [];
+
+  return [
+    {
+      url: `${realtor.baseUrl}${blogPageSeo.path}`,
+      changeFrequency: "daily",
+      priority: blogPageSeo.priority,
+    },
+    ...posts.map((post) => ({
+      url: `${realtor.baseUrl}${postPath(post)}`,
+      lastModified: modifiedIso(post),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = pageSeo.map((page) => ({
     url: `${realtor.baseUrl}${page.path === "/" ? "" : page.path}`,
     lastModified: BUILD_DATE,
     changeFrequency: changeFreq(page.path),
     priority: priorityFor(page.path, page.priority),
   }));
+
+  return [...pages, ...(await blogEntries())];
 }

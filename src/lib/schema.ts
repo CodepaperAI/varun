@@ -1,5 +1,6 @@
 import { cities, realtor, regionalServiceAreas, services } from "@/lib/site-data";
 import type { City, FaqItem, Neighbourhood, ProgrammaticPage, SeoPage } from "@/lib/types";
+import { modifiedIso, postDescription, postPath, type UpliftPost } from "@/lib/uplift";
 import { absoluteUrl } from "@/lib/utils";
 
 function structuredArea(name: string) {
@@ -231,6 +232,31 @@ export function neighbourhoodPlaceSchema(neighbourhood: Neighbourhood, city?: Ci
           addressCountry: city.country,
         }
       : structuredArea("Durham Region"),
+  };
+}
+
+export function blogPostingSchema(post: UpliftPost) {
+  const url = absoluteUrl(postPath(post), realtor.baseUrl);
+  const { meta } = post;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    url,
+    headline: post.title,
+    description: postDescription(post),
+    image: post.featuredImage ? [post.featuredImage] : undefined,
+    datePublished: post.publishDate ?? post.createdAt,
+    dateModified: modifiedIso(post),
+    author: post.authorName
+      ? { "@type": "Person", name: post.authorName, url: post.authorUrl }
+      : { "@id": `${realtor.baseUrl}/#agent` },
+    publisher: { "@id": `${realtor.baseUrl}/#agent` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    articleSection: meta.articleSection ?? post.categories[0],
+    keywords: meta.keywords.length ? meta.keywords.join(", ") : undefined,
+    inLanguage: "en-CA",
   };
 }
 
